@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK DESIGN SOLUTIONS - Login Interface</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;600;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #0d0e10;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0e10; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+        /* Neon Glow Effects */
+        .neon-text-glow {
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.5), 0 0 30px rgba(56, 189, 248, 0.2);
+        }
+        .neon-btn-glow {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .neon-btn-glow:hover {
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.7);
+            background-color: #38bdf8;
+            color: #0d0e10;
+            transform: translateY(-2px);
+        }
+
+        /* Premium Glassmorphism */
+        .glass-nav {
+            background: rgba(13, 14, 16, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.1);
+        }
+        #three-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* FAQ Accordion Transition */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 1rem;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: #38bdf8;
+        }
+
+        /* Login Screen Layer */
+        #login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0d0e10;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- SECURE LOGIN TERMINAL -->
+    <!-- ========================================== -->
+    <div id="login-overlay">
+        <!-- Background Neon Glow Behind Card -->
+        <div class="absolute w-96 h-96 bg-sky-500/10 rounded-full filter blur-[120px] animate-pulse"></div>
+        
+        <div class="glass-card w-full max-w-md mx-4 p-8 rounded-2xl relative shadow-2xl z-10 space-y-5">
+            <div class="text-center space-y-1">
+                <div class="text-2xl font-black tracking-widest text-white">
+                    MAK <span class="text-sky-400">DESIGN</span>
+                </div>
+                <p class="text-gray-400 text-xs uppercase tracking-widest"> Expert in Architectural.</p>
+            </div>
+
+            <!-- Social OAuth Sign-In Methods -->
+            <div class="space-y-2.5">
+                <!-- 1. Google Auth Button -->
+                <button onclick="simulateLogin('Google')" class="w-full bg-white/5 border border-white/10 hover:border-sky-400/50 text-white rounded-lg p-3 text-sm font-semibold flex items-center justify-center gap-3 transition-all hover:bg-white/10">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Sign in with Google
+                </button>
+                
+                <!-- 2. Facebook Auth Button -->
+                <button onclick="simulateLogin('Facebook')" class="w-full bg-white/5 border border-white/10 hover:border-sky-400/50 text-white rounded-lg p-3 text-sm font-semibold flex items-center justify-center gap-3 transition-all hover:bg-white/10">
+                    <svg class="w-4 h-4 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Sign in with Facebook
+                </button>
+
+                <!-- 3. GitHub Auth Button -->
+                <button onclick="simulateLogin('GitHub')" class="w-full bg-white/5 border border-white/10 hover:border-sky-400/50 text-white rounded-lg p-3 text-sm font-semibold flex items-center justify-center gap-3 transition-all hover:bg-white/10">
+                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                    Sign in with GitHub
+                </button>
+            </div>
+
+            <!-- Divider Line -->
+            <div class="relative flex py-1 items-center">
+                <div class="flex-grow border-t border-gray-800"></div>
+                <span class="flex-shrink mx-4 text-gray-600 text-[10px] uppercase tracking-widest font-bold">Or Regular Core</span>
+                <div class="flex-grow border-t border-gray-800"></div>
+            </div>
+
+            <!-- 4. Common Login Options Form -->
+            <form onsubmit="handleFormLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Email Address</label>
+                    <input type="email" id="loginEmail" required class="w-full bg-[#141517] border border-gray-800 focus:border-sky-400 text-white rounded-lg p-3 text-sm outline-none transition-colors" placeholder="name@company.com">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Access Password</label>
+                    <input type="password" id="loginPass" required class="w-full bg-[#141517] border border-gray-800 focus:border-sky-400 text-white rounded-lg p-3 text-sm outline-none transition-colors" placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="w-full mt-1 border-2 border-sky-400 text-sky-400 font-bold tracking-widest uppercase text-xs py-3.5 rounded-lg neon-btn-glow">
+                    Initialize Session
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- MAIN INTERACTIVE WEBSITE CONTENT -->
+    <!-- ========================================== -->
+    
+    <canvas id="three-canvas"></canvas>
+
+    <nav class="glass-nav fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-4 flex justify-between items-center">
+        <div class="text-xl font-black tracking-wider text-white">
+            MAK <span class="text-sky-400">DESIGN</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide text-gray-400">
+            <a href="#home" class="hover:text-sky-400 transition-colors">Home</a>
+            <a href="#services" class="hover:text-sky-400 transition-colors">Services</a>
+            <a href="#faq" class="hover:text-sky-400 transition-colors">FAQs</a>
+            <a href="#contact" class="hover:text-sky-400 transition-colors">Contact</a>
+        </div>
+        <a href="#contact" class="border border-sky-400/40 text-sky-400 px-4 py-2 text-xs rounded tracking-widest uppercase hover:bg-sky-400 hover:text-black transition-all font-semibold">
+            Let's Talk
+        </a>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center px-6 pt-24 overflow-hidden z-10">
+        <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <div class="hero-text space-y-6 text-center lg:text-left opacity-0">
+                <div class="inline-block text-xs font-semibold tracking-widest text-sky-400 uppercase bg-sky-950/30 px-4 py-1.5 rounded-full border border-sky-500/20">
+                    Next-Gen 3D Web Studio
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight text-white leading-tight">
+                    We Build Digital <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-500 neon-text-glow">Dimensions</span>
+                </h1>
+                <p class="text-gray-400 text-base md:text-lg max-w-md mx-auto lg:mx-0 font-light leading-relaxed">
+                    Premium immersive UI, sleek 3D interaction, and top-tier digital assets custom-tailored for visionary companies.
+                </p>
+                <div class="pt-4">
+                    <a href="#services" class="inline-block border-2 border-sky-400 text-sky-400 font-semibold tracking-wide text-sm px-8 py-3.5 rounded neon-btn-glow">
+                        See our Service
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-card flex justify-center items-center relative opacity-0">
+                <div class="absolute w-80 h-80 bg-sky-500/10 rounded-full filter blur-[100px] -z-10 animate-pulse"></div>
+                
+                <div class="glass-card w-full max-w-md aspect-[4/3] rounded-2xl p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-sky-500/20">
+                            M
+                        </div>
+                        <span class="text-xs text-gray-500 tracking-widest uppercase font-semibold">Est. 2026</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-sky-400 transition-colors">Interactive Core</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Move your mouse across the screen to interact with the matte atmospheric 3D environment.
+                        </p>
+                    </div>
+                    <div class="w-full h-[1px] bg-gradient-to-r from-sky-400/40 via-transparent to-transparent"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ALIGNED CAPABILITIES SECTION -->
+    <!-- ========================================== -->
+    <section id="services" class="relative py-24 px-6 max-w-7xl mx-auto z-10">
+        <div class="text-center mb-16 space-y-4">
+            <h2 class="text-3xl md:text-5xl font-black text-white">Our Elite Capabilities</h2>
+            <p class="text-gray-500 max-w-md mx-auto text-sm">Engineered with precision, built for performance.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Service 1: Web Development -->
+            <div class="glass-card p-8 rounded-2xl space-y-4 group">
+                <div class="text-sky-400 text-3xl font-bold">01</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition-colors">Web Development</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">High-end creative coding, dynamic web apps, immersive 3D interfaces, and lightning-fast deployment layers.</p>
+            </div>
+            <!-- Service 2: AutoCAD -->
+            <div class="glass-card p-8 rounded-2xl space-y-4 group">
+                <div class="text-sky-400 text-3xl font-bold">02</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition-colors">AutoCAD</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">High-precision geometric floor plans, technical mapping, electrical/structural schematics, and clean engineering documentation.</p>
+            </div>
+            <!-- Service 3: 3D Drawings -->
+            <div class="glass-card p-8 rounded-2xl space-y-4 group">
+                <div class="text-sky-400 text-3xl font-bold">03</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition-colors">3D Rendering & Animation </h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Photorealistic spatial renders, high-end isometric layouts, atmospheric 3D models, and architectural environmental walkthroughs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="relative py-20 px-6 max-w-4xl mx-auto z-10">
+        <div class="text-center mb-12 space-y-4">
+            <h2 class="text-3xl md:text-5xl font-black text-white">Frequently Asked Questions</h2>
+            <p class="text-gray-500 text-sm">Everything you need to know about our design and dev process.</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="faq-item glass-card p-6 rounded-xl cursor-pointer">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-base md:text-lg font-semibold text-white">What technologies do you use for Autocad & Studio max?</h3>
+                    <svg class="faq-icon w-5 h-5 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="faq-answer text-sm text-gray-400 leading-relaxed">
+                    Automation & Rendering: AutoCAD relies on the .NET Framework for structural data, while 3ds Max uses Python/MAXScript for automation and the Arnold Engine for photorealistic rendering.
+                </div>
+            </div>
+
+            <div class="faq-item glass-card p-6 rounded-xl cursor-pointer">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-base md:text-lg font-semibold text-white">Will the 3D features make my website slow?</h3>
+                    <svg class="faq-icon w-5 h-5 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="faq-answer text-sm text-gray-400 leading-relaxed">
+                    Not at all. We heavily optimize custom shaders, minimize vertex data, and use performant assets to ensure your site loads fast and runs consistently at 60 FPS on both mobile and desktop.
+                </div>
+            </div>
+
+            <div class="faq-item glass-card p-6 rounded-xl cursor-pointer">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-base md:text-lg font-semibold text-white">How do we get started with MAK Design Solutions?</h3>
+                    <svg class="faq-icon w-5 h-5 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="faq-answer text-sm text-gray-400 leading-relaxed">
+                    Simply drop your details in the "Customer Dial" contact form below! We'll jump on a strategy call to figure out your exact requirements and timeline.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="relative py-20 px-6 max-w-xl mx-auto z-10 mb-12">
+        <div class="glass-card p-8 md:p-10 rounded-2xl relative shadow-2xl">
+            <div class="absolute inset-0 bg-sky-500/5 rounded-2xl filter blur-xl -z-10"></div>
+            
+            <div class="text-center mb-8 space-y-2">
+                <h2 class="text-2xl md:text-4xl font-black text-white uppercase tracking-wide">Customer Dial</h2>
+                <p class="text-gray-400 text-xs">Leave your credentials and we will dial you right back.</p>
+            </div>
+
+            <form id="dialForm" class="space-y-5" onsubmit="handleDial(event)">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Your Name</label>
+                    <input type="text" id="custName" required class="w-full bg-[#141517] border border-gray-800 focus:border-sky-400 text-white rounded-lg p-3 text-sm outline-none transition-colors" placeholder="e.g. John Doe">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Phone Number / WhatsApp</label>
+                    <input type="tel" id="custPhone" required class="w-full bg-[#141517] border border-gray-800 focus:border-sky-400 text-white rounded-lg p-3 text-sm outline-none transition-colors" placeholder="e.g. +92 300 1234567">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Project Brief</label>
+                    <textarea id="custMsg" rows="3" class="w-full bg-[#141517] border border-gray-800 focus:border-sky-400 text-white rounded-lg p-3 text-sm outline-none transition-colors" placeholder="Tell us briefly about your goal..."></textarea>
+                </div>
+                
+                <button type="submit" class="w-full mt-2 border-2 border-sky-400 text-sky-400 font-bold tracking-widest uppercase text-xs py-4 rounded-lg neon-btn-glow">
+                    Request Direct Dial
+                </button>
+            </form>
+            
+            <div id="successMsg" class="hidden mt-4 text-center text-xs font-bold text-emerald-400 bg-emerald-950/30 border border-emerald-500/20 py-2.5 rounded-lg">
+                ✓ Redirecting to secure channel...
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS FOR ANIMATIONS AND 3D PARTICLES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // --- CENTRAL SESSION & LOGIN CONTROL ---
+        function unlockMainWebsite() {
+            document.body.style.overflow = "auto";
+            
+            gsap.to("#login-overlay", { 
+                opacity: 0, 
+                duration: 0.8, 
+                ease: "power2.out",
+                onComplete: () => {
+                    document.getElementById("login-overlay").remove();
+                    triggerMainAnimations();
+                }
+            });
+        }
+
+        function simulateLogin(method) {
+            console.log(`Authenticated securely via ${method}`);
+            unlockMainWebsite();
+        }
+
+        function handleFormLogin(event) {
+            event.preventDefault();
+            console.log("Authenticated via Custom Email/Password Channel");
+            unlockMainWebsite();
+        }
+
+        // --- GSAP MAIN WEBSITE CONTENT ENTRANCE ---
+        function triggerMainAnimations() {
+            gsap.to(".hero-text", { opacity: 1, y: -20, duration: 1.2, ease: "power4.out" });
+            gsap.to(".hero-card", { opacity: 1, x: 0, duration: 1.5, ease: "power4.out", delay: 0.2 });
+        }
+
+        // --- FAQ FUNCTIONALITY ---
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // --- CUSTOMER DIAL SMART ROUTER ---
+        function handleDial(event) {
+            event.preventDefault();
+            
+            const name = encodeURIComponent(document.getElementById('custName').value);
+            const phone = encodeURIComponent(document.getElementById('custPhone').value);
+            const brief = encodeURIComponent(document.getElementById('custMsg').value);
+            
+            const myWhatsApp = "923324811974"; 
+            const myEmail = "makdesignsolutions@gmail.com"; 
+            
+            const messageBody = `Hello MAK DESIGN SOLUTIONS,%0A%0AI would like to request a direct dial.%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Brief:* ${brief}`;
+            
+            const whatsappUrl = `https://wa.me/${myWhatsApp}?text=${messageBody}`;
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${myEmail}&su=New Project Inquiry (Customer Dial)&body=Hello MAK Design Solutions,%0A%0AName: ${name}%0APhone: ${phone}%0ABrief: ${brief}`;
+
+            const successToast = document.getElementById('successMsg');
+            successToast.classList.remove('hidden');
+
+            window.open(whatsappUrl, '_blank');
+
+            setTimeout(() => {
+                window.location.href = gmailUrl;
+            }, 2200);
+
+            document.getElementById('dialForm').reset();
+            setTimeout(() => { successToast.classList.add('hidden'); }, 4000);
+        }
+
+        // --- THREE.JS 3D BACKGROUND ---
+        const canvas = document.querySelector('#three-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 400;
+        const posArray = new Float32Array(particlesCount * 3);
+
+        for(let i=0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 10;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.025,
+            color: 0x38bdf8,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        const clock = new THREE.Clock();
+        const animate = () => {
+            const elapsedTime = clock.getElapsedTime();
+            particlesMesh.rotation.y = elapsedTime * 0.05;
+            particlesMesh.rotation.x = elapsedTime * 0.02;
+
+            particlesMesh.position.x = gsap.utils.interpolate(particlesMesh.position.x, mouseX * 2, 0.05);
+            particlesMesh.position.y = gsap.utils.interpolate(particlesMesh.position.y, -mouseY * 2, 0.05);
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        };
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
